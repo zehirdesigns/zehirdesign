@@ -1,0 +1,28 @@
+ZEHIR® — CUSTOM ART & DESIGN ARCHIVE
+Starter project: custom-coded public website + private phone-friendly admin panel.
+
+FILES
+- index.html / style.css / public.js : public portfolio
+- admin.html / admin.css / admin.js : private admin interface
+- config.js : Supabase project URL + public anon/publishable key
+- supabase-setup.sql : database tables, storage bucket and access policies
+
+IMPORTANT SECURITY NOTES
+- Never put a Supabase service_role key in config.js or any browser file.
+- Only the Supabase anon/publishable key belongs in config.js.
+- Admin access is not granted merely by signing in. Your Supabase Auth user UUID must be added to public.admins.
+- Do not share your password or secret keys in ChatGPT.
+
+SETUP OVERVIEW
+1. Create a Supabase project.
+2. In Authentication, create your own email/password user.
+3. Open SQL Editor and run supabase-setup.sql.
+4. In Authentication > Users, copy your user's UUID.
+5. In SQL Editor run: insert into public.admins (user_id) values ('YOUR-UUID');
+6. Copy Project URL and anon/publishable key into config.js.
+7. Deploy the folder to a static host (for example Netlify).
+8. Open /admin.html on your phone and sign in.
+
+The Supabase Free plan currently includes limited database and file storage and may pause inactive projects. Check the current plan limits before relying on it for a production archive.
+
+This is a starter implementation. Before launch, test login, RLS policies, image upload, edit/delete, and public visibility. Add a recovery email and use a strong unique password.

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010"><title>ZEHIR® — Admin</title><link rel="stylesheet" href="admin.css"></head>
+<body>
+<header><a href="index.html">ZEHIR<span>®</span></a><small>PRIVATE ARCHIVE MANAGEMENT</small></header>
+<main>
+  <section class="login" id="loginPanel">
+    <p class="eyebrow">RESTRICTED ACCESS / 001</p><h1>ADMIN<br><i>LOGIN.</i></h1>
+    <label>Email<input id="email" type="email" autocomplete="username" placeholder="Your admin email"></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Your password"></label>
+    <button id="loginBtn">SIGN IN ↗</button><p class="hint" id="loginMessage">Only the authorized ZEHIR administrator can access this area.</p>
+  </section>
+  <section class="dashboard" id="dashboard" hidden>
+    <div class="dash-head"><div><p class="eyebrow">PRIVATE CONTROL ROOM</p><h1>YOUR<br><i>ARCHIVE.</i></h1></div><button class="secondary" id="logoutBtn">LOG OUT</button></div>
+    <form id="workForm">
+      <input type="hidden" id="workId">
+      <label>Artwork title<input id="title" required maxlength="100" placeholder="e.g. AFTERIMAGE"></label>
+      <label>Category<input id="category" value="ART & DESIGN" maxlength="50"></label>
+      <label>Year<input id="year" maxlength="12" placeholder="2026"></label>
+      <label>Description<textarea id="description" rows="4" placeholder="Write a short note about this work..."></textarea></label>
+      <label class="upload">Artwork image<input id="image" type="file" accept="image/*"><span>Choose an image from your phone</span></label>
+      <label class="check"><input id="published" type="checkbox" checked> Publish on the public website</label>
+      <button type="submit" id="saveBtn">SAVE WORK ↗</button>
+      <button type="button" class="secondary" id="cancelBtn">CLEAR FORM</button>
+      <p class="hint" id="formMessage"></p>
+    </form>
+    <h2 class="list-title">EXISTING WORKS</h2><div id="adminList" class="admin-list"></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="admin.js"></script>
+</body></html>
